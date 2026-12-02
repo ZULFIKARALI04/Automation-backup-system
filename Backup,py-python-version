@@ -1,0 +1,35 @@
+import os, tarfile, datetime, shutil, logging
+from pathlib import Path
+
+SOURCE_DIR = Path.home() / "office_files"
+BACKUP_DIR = Path.home() / "backups"
+LOG_DIR = Path("logs")
+RETENTION_DAYS = 7
+
+LOG_DIR.mkdir(exist_ok=True)
+BACKUP_DIR.mkdir(exist_ok=True)
+
+logging.basicConfig(
+    filename=LOG_DIR / f"backup_{datetime.date.today()}.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+def backup():
+    date_str = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    backup_file = BACKUP_DIR / f"backup_{date_str}.tar.gz"
+    try:
+        with tarfile.open(backup_file, "w:gz") as tar:
+            tar.add(SOURCE_DIR, arcname=SOURCE_DIR.name)
+        logging.info(f"SUCCESS: Backup created {backup_file}")
+        # Cleanup old backups
+        now = datetime.datetime.now()
+        for f in BACKUP_DIR.glob("*.tar.gz"):
+            if (now - datetime.datetime.fromtimestamp(f.stat().st_mtime)).days > RETENTION_DAYS:
+                f.unlink()
+                logging.info(f"Deleted old backup {f}")
+    except Exception as e:
+        logging.error(f"FAILED: {e}")
+
+if __name__ == "__main__":
+    backup()

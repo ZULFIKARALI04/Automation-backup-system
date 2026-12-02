@@ -1,0 +1,39 @@
+#!/bin/bash
+# Linux Backup Automation Script
+# Author: Your Name
+# Description: Daily backup of office files with compression, retention & logging
+
+# Load config
+source ./config.conf
+
+DATE=$(date +%Y-%m-%d_%H-%M-%S)
+BACKUP_FILE="$BACKUP_DIR/backup_$DATE.tar.gz"
+LOG_FILE="$LOG_DIR/backup_$DATE.log"
+
+# Create dirs if not exist
+mkdir -p "$BACKUP_DIR" "$LOG_DIR"
+
+echo "[$DATE] Backup Started..." | tee -a "$LOG_FILE"
+
+# Check if source exists
+if [ ! -d "$SOURCE_DIR" ]; then
+    echo "[$DATE] ERROR: Source $SOURCE_DIR not found" | tee -a "$LOG_FILE"
+    exit 1
+fi
+
+# Create compressed backup
+tar -czf "$BACKUP_FILE" -C "$(dirname $SOURCE_DIR)" "$(basename $SOURCE_DIR)" 2>> "$LOG_FILE"
+
+if [ $? -eq 0 ]; then
+    echo "[$DATE] SUCCESS: Backup created at $BACKUP_FILE" | tee -a "$LOG_FILE"
+    echo "Size: $(du -h $BACKUP_FILE | cut -f1)" | tee -a "$LOG_FILE"
+else
+    echo "[$DATE] FAILED: Backup failed" | tee -a "$LOG_FILE"
+    exit 1
+fi
+
+# Delete backups older than RETENTION_DAYS
+find "$BACKUP_DIR" -type f -name "*.tar.gz" -mtime +$RETENTION_DAYS -delete
+echo "[$DATE] Old backups older than $RETENTION_DAYS days cleaned" | tee -a "$LOG_FILE"
+
+echo "[$DATE] Backup Completed" | tee -a "$LOG_FILE"
