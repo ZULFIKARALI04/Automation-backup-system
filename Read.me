@@ -1,0 +1,157 @@
+# Linux Backup Automation Script
+
+A Linux-based backup automation project using **Bash / Python, Cron, and Linux logging** to automatically back up important office files daily.
+
+## 📌 Project Overview
+
+This project automates the process of backing up important office files and directories on a Linux system. Instead of manually copying files every day, the script performs scheduled backups using Cron jobs and records the backup results in log files.
+
+The project demonstrates practical Linux system administration and IT support skills, including file management, automation, scheduling, permissions, and troubleshooting.
+
+## 🎯 Project Objectives
+
+- Automate daily backups of important office files.
+- Reduce manual backup work.
+- Maintain backup copies in a separate directory.
+- Schedule automatic backups using Cron.
+- Record backup success and failure messages in log files.
+- Improve data protection and recovery practices.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Linux (Ubuntu / Amazon Linux) | Operating system |
+| Bash / Python | Backup automation |
+| Cron | Schedule daily backups |
+| Tar | Compress backup files |
+| Linux Logs | Record backup activities |
+| Git & GitHub | Version control and documentation |
+
+## ⚙️ Project Features
+
+1. **Automatic Backup:** Copies selected office files and directories to a backup location.
+2. **Daily Scheduling:** Uses Cron to execute the backup script automatically.
+3. **Backup Compression:** Compresses files into `.tar.gz` archives to save storage space.
+4. **Logging System:** Records backup date, time, success, and failure messages.
+5. **Error Handling:** Detects common backup errors and records them in logs.
+6. **Backup Organization:** Stores backups with date-based filenames.
+
+## 📂 Project Structure
+
+```text
+linux-backup-automation/
+│
+├── backup.sh
+├── backup.py
+├── README.md
+│
+├── source_files/
+│   └── office_documents/
+│
+├── backups/
+│   └── backup_YYYY-MM-DD.tar.gz
+│
+└── logs/
+    └── backup.log
+```
+
+## 🚀 How to Run the Project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ZULFIKARALI04/linux-backup-automation.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd linux-backup-automation
+```
+
+### 3. Give Execution Permission
+
+```bash
+chmod +x backup.sh
+```
+
+### 4. Run the Backup Script
+
+```bash
+./backup.sh
+```
+
+### 5. Check Backup Files
+
+```bash
+ls -lh backups/
+```
+
+### 6. Check Backup Logs
+
+```bash
+cat logs/backup.log
+```
+
+## ⏰ Automate Backups Using Cron
+
+Open the Cron configuration:
+
+```bash
+crontab -e
+```
+
+Add the following line to schedule a daily backup at 10:00 PM:
+
+```bash
+0 22 * * * /bin/bash /path/to/linux-backup-automation/backup.sh
+```
+
+Verify the Cron job:
+
+```bash
+crontab -l
+```
+
+## 📋 Example Backup Log
+
+```text
+2026-12-01 22:00:01 - Backup started
+2026-12-01 22:00:03 - Backup completed successfully
+2026-12-02 22:00:01 - Backup started
+2026-12-02 22:00:04 - Backup completed successfully
+```
+
+*Example log output; actual entries will depend on running the script.*
+
+## 💡 Skills Demonstrated
+
+- Linux file and directory management
+- Bash / Python scripting
+- Cron job scheduling
+- File permissions and ownership
+- Backup and recovery fundamentals
+- Linux logging and troubleshooting
+- Automation and system administration
+- Git and GitHub
+
+## 🔮 Future Improvements
+
+- Automatic deletion of old backups.
+- Email notifications after backup completion.
+- Backup verification and restore functionality.
+- Remote backups using SSH.
+- Backup failure alerts.
+- Cloud backup integration with AWS S3.
+
+## 👨‍💻 Author
+
+**Zulfikar Ali**
+
+- GitHub: https://github.com/ZULFIKARALI04
+- LinkedIn: https://linkedin.com/in/zulfikar-ali-a36b84402/
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository.

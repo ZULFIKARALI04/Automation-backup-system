@@ -1,0 +1,15 @@
+# creating backup.sh and restore.sh files
+# give the scripts execute permissions
+
+chmod +x backup.sh restore.sh
+crontab -e
+
+# Add the following line to the crontab file to schedule the backup script to run daily at 2 AM:
+
+0 23 * * * /home/user/linux-backup-automation/backup.sh
+
+# for checking the crontab entries, you can use the following command:
+crontab -l  
+cat backup.sh
+#use cat command to see the contents of backup.sh or file location where the backup.sh file is located
+

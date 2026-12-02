@@ -1,0 +1,6 @@
+#!/bin/bash
+# Usage: ./restore.sh backups/backup_2026-12-02.tar.gz
+echo "Restoring $1 to /home/user/restored/"
+mkdir -p /home/user/restored
+tar -xzf "$1" -C /home/user/restored
+echo "Restore Done!"
