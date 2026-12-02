@@ -1,0 +1,9 @@
+linux-backup-automation/
+├── backup.sh
+├── backup.py
+├── restore.sh
+├── config.conf
+├── README.md
+├── .gitignore
+└── logs/
+    └── .gitkeep
